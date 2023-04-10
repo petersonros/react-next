@@ -1,7 +1,15 @@
+import { useState } from "react";
+
 const Sobre = () => {
+  const [contador, setContador] = useState(0);
+
+  const handleContadorBtn = () => {
+    setContador(contador + 1);
+  }
+
   return (
     <div>
-      <h1>Página Sobre</h1>
+      <h1>Página Sobre ({contador})</h1>
 
       <ul>
         <li>
@@ -14,6 +22,8 @@ const Sobre = () => {
           <a href="/sobre/luke">Luke</a>
         </li>
       </ul>
+
+      <button onClick={handleContadorBtn}>Aumentar</button>
     </div>
   );
 };
