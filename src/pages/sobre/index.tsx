@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState } from "react";
 
 type Props = {
@@ -27,10 +28,7 @@ const Sobre = ({nome}: Props) => {
 
       <ul>
         <li>
-          <a href="/sobre/peterson">Peterson</a>
-        </li>
-        <li>
-          <a href="/sobre/alice">Alice</a>
+          <Link href="/sobre/peterson">Peterson</Link>
         </li>
         <li>
           <a href="/sobre/luke">Luke</a>

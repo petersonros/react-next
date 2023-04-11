@@ -1,6 +1,5 @@
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-import { resolveTypeReferenceDirective } from "typescript";
 
 const SobreItem = () => {
   const router = useRouter();
@@ -11,10 +10,10 @@ const SobreItem = () => {
       console.log(`Indo para ${url}`);
     };
 
-    router.events.on("routeChangeComplete", );
+    router.events.on("routeChangeComplete", handleRouteChange);
 
     return () => {
-      router.events.off("routeChangeComplete", );
+      router.events.off("routeChangeComplete", handleRouteChange);
     };
   }, []);
 
