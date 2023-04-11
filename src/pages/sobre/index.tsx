@@ -1,15 +1,29 @@
 import { useState } from "react";
 
-const Sobre = () => {
+type Props = {
+  nome: string;
+}
+
+const Sobre = ({nome}: Props) => {
   const [contador, setContador] = useState(0);
 
-  const handleContadorBtn = () => {
-    setContador(contador + 1);
-  }
+  const handleSubtrairBtn = () => {
+    if (contador > 0) {
+      setContador(contador - 1);
+    }
+  };
+
+  const handleSomarBtn = () => {
+    if (contador < 10) {
+      setContador(contador + 1);
+    }
+  };
 
   return (
     <div>
       <h1>Página Sobre ({contador})</h1>
+
+      <p>Meu nome é {nome}</p>
 
       <ul>
         <li>
@@ -23,9 +37,18 @@ const Sobre = () => {
         </li>
       </ul>
 
-      <button onClick={handleContadorBtn}>Aumentar</button>
+      <button onClick={handleSubtrairBtn}>Diminuir</button>
+      <button onClick={handleSomarBtn}>Aumentar</button>
     </div>
   );
+};
+
+export const getStaticProps = () => {
+  return {
+    props: {
+      nome: process.env.Nome,
+    },
+  };
 };
 
 export default Sobre;

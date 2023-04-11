@@ -18,7 +18,7 @@ const Todo = () => {
 
   return (
     <div>
-      <h1>Lista de tarefas</h1>
+      <h1>Lista de tarefas CSR</h1>
       {loading && <div>Carregando...</div>}
       <ul>
         {todoList.map((todoItem, index) => (

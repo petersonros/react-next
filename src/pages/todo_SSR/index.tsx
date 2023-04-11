@@ -8,7 +8,7 @@ const Todo = ({ todo }: Props) => {
 
   return (
     <div>
-      <h1>Lista de tarefas</h1>
+      <h1>Lista de tarefas SSR</h1>
       <ul>
         {todo.map((todoItem, index) => (
           <li key={index}>
