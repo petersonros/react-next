@@ -13,7 +13,9 @@ const Blog = ({ name, posts }: Props) => {
 
       <ul>
         {posts.map((post, index) => (
-          <li key={index}>{post.title}</li>
+          <li key={index}>
+            <a href={`/blog/${post.id}`}>{post.title}</a>
+          </li>
         ))}
       </ul>
     </div>
@@ -29,7 +31,7 @@ export const getStaticProps = async () => {
       name: "Peterson",
       posts,
     },
-    revalidate: 7200
+    revalidate: 7200,
   };
 };
 
