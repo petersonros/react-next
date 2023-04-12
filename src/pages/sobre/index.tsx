@@ -23,14 +23,14 @@ const Sobre = ({ nome }: Props) => {
   };
 
   return (
-    <div>
+    <div className="sobre_div">
       <h1 className={styles.sobreTitle}>Página Sobre ({contador})</h1>
 
       <p>Meu nome é {nome}</p>
 
       <MyButton label="Subtrair" onClick={handleSubtrairBtn} />
-
-      <ul>
+      
+      <ul style={{ color: "#F00", backgroundColor: "#0F0" }}>
         <li>
           <Link href="/sobre/peterson">Peterson</Link>
         </li>

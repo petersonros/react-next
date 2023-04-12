@@ -1,0 +1,22 @@
+.container {
+  color: black;
+  background-color: #eee;
+
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.header {
+  border-bottom: 2px solid black;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.footer {
+  font: 1.5rem;
+  border-top: 2px solid red;
+  padding-top: 20px;
+  margin-top: 20px;
+}
