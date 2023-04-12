@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import { useEffect } from "react";
+import Head from "next/head";
 
 const SobreItem = () => {
   const router = useRouter();
@@ -19,6 +20,10 @@ const SobreItem = () => {
 
   return (
     <div>
+      <Head>
+        <title>Sobre {slug}</title>
+      </Head>
+
       <h1>Pagina {slug}</h1>
       <p>Pathname:{router.pathname}</p>
       <p>isFallback: {router.isFallback.toString()}</p>
