@@ -12,7 +12,7 @@ export const Layout = ({ children }: Props) => {
       <header className={styles.header}>
         <h1>Meu Layout</h1>
       </header>
-      <Navbar></Navbar>
+      <Navbar />
       <main>{children}</main>
       <footer className={styles.footer}>Developed by Peterson - 2023</footer>
     </div>

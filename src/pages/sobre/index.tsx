@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { MyButton } from "../../../components/MyButton";
-import styles from "../../styles/Sobre.module.css";
+import styles from "./Sobre.module.css";
 
 type Props = {
   nome: string;
