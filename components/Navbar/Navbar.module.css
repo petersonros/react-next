@@ -15,3 +15,7 @@
 .nav_link a:hover {
   text-decoration: none;
 }
+
+.linkActive a {
+  color: #f00;
+}
