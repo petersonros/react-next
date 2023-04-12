@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { useState } from "react";
+import { MyButton } from "../../../components/MyButton";
+import styles from "../../styles/Sobre.module.css";
 
 type Props = {
   nome: string;
-}
+};
 
-const Sobre = ({nome}: Props) => {
+const Sobre = ({ nome }: Props) => {
   const [contador, setContador] = useState(0);
 
   const handleSubtrairBtn = () => {
@@ -22,9 +24,11 @@ const Sobre = ({nome}: Props) => {
 
   return (
     <div>
-      <h1>Página Sobre ({contador})</h1>
+      <h1 className={styles.sobreTitle}>Página Sobre ({contador})</h1>
 
       <p>Meu nome é {nome}</p>
+
+      <MyButton label="Subtrair" onClick={handleSubtrairBtn} />
 
       <ul>
         <li>
@@ -35,8 +39,9 @@ const Sobre = ({nome}: Props) => {
         </li>
       </ul>
 
-      <button onClick={handleSubtrairBtn}>Diminuir</button>
-      <button onClick={handleSomarBtn}>Aumentar</button>
+      <button className="btn btn-primary" onClick={handleSomarBtn}>
+        Aumentar
+      </button>
     </div>
   );
 };

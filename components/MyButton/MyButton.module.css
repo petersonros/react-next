@@ -1,0 +1,9 @@
+.myBtn {
+  background-color: burlywood;
+  color: aqua;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 7px;
+}
