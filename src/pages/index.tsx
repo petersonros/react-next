@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Inter } from "next/font/google";
 import styles from "@/styles/Home.module.css";
 import { Layout } from "../../components/Layout";
+import Img_dados from "../../public/img_dados.jpg";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -35,7 +36,13 @@ export default function Home() {
             </a>
           </div>
 
-          <img src="/img_dados.jpg" alt="" />
+          <Image
+            src={Img_dados}
+            alt="Banco de dados"
+            width={380}
+            height={300}
+            priority
+          />
 
           <div className={styles.center}>
             <Image
