@@ -1,18 +1,25 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+
+const NextConfig = {
   reactStrictMode: true,
+
+  images: {
+    domains: ['petersonros.com']
+  },
+
   headers: async () => {
     return [
       {
-        source: "/api/:path*",
+        source: '/api/:path*',
         headers: [
-          { key: 'Acess-Control-Allow-Origin', value: '*' },
-          // { key: 'Acess-Control-Allow-Methods', value: 'GET' }
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*'
+          }
         ]
       }
     ]
   }
 }
 
-
-module.exports = nextConfig
+module.exports = NextConfig
