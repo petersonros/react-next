@@ -35,6 +35,8 @@ export default function Home() {
             </a>
           </div>
 
+          <img src="/img_dados.jpg" alt="" />
+
           <div className={styles.center}>
             <Image
               className={styles.logo}
