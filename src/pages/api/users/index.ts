@@ -2,10 +2,12 @@ import { NextApiHandler } from "next";
 import { Users } from "../../../../utils/users";
 
 const handlerGet: NextApiHandler = async (req, res) => {
-  res.json(Users);
+  const { search, age } = req.query;
+  res.status(200).json(Users);
 };
 const handlerPost: NextApiHandler = async (req, res) => {
-  res.json({ status: true });
+  const { name, age } = req.body;
+  res.status(201).json({ status: true, user: { name, age } });
 };
 
 const handler: NextApiHandler = (req, res) => {
