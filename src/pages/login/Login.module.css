@@ -1,0 +1,45 @@
+.loginDiv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loginTitle {
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 44px;
+  padding: 48px 0px 16px;
+  color: #ffffff;
+}
+
+.loginSubTitle {
+  padding: 82px 0px 0px;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 36px;
+}
+
+.loginDescription {
+  padding: 10px 0px 64px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+.buttonLogIn {
+  border-radius: 7px;
+  width: 160px;
+  height: 40px;
+  margin: 0px 0px 8px;
+}
+
+.buttonSignUp {
+  border-radius: 7px;
+  margin: 8px 0px 0px;
+  width: 160px;
+  height: 40px;
+}
+
+/* .mainLogo {
+  padding-bottom: 5rem;
+} */
