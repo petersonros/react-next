@@ -26,7 +26,7 @@ const Sobre = ({ nome }: Props) => {
 
   return (
     <Layout>
-      <div className="sobre_div">
+      <div className={styles.sobreDiv}>
         <Head>
           <title>About</title>
         </Head>
