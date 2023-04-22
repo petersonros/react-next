@@ -53,12 +53,12 @@ const Sobre = ({ nome }: Props) => {
   );
 };
 
-export const getStaticProps = () => {
-  return {
-    props: {
-      nome: process.env.Nome,
-    },
-  };
-};
+// export const getStaticProps = () => {
+//   return {
+//     props: {
+//       nome: process.env.Nome,
+//     },
+//   };
+// };
 
 export default Sobre;
