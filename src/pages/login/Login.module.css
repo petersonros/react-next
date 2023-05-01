@@ -1,6 +1,7 @@
 .container {
   height: 100vh;
   display: flex;
+  align-items: center;
   flex-direction: row;
   justify-content: center;
 }
@@ -12,6 +13,14 @@
   padding: 0px 100px;
 }
 
+.loginTitle {
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 44px;
+  margin: 0px 0px 16px;
+  color: #ffffff;
+}
+
 .login {
   display: flex;
   flex-direction: column;
@@ -19,18 +28,11 @@
   padding: 0px 100px;
 }
 
-.loginTitle {
-  font-weight: 500;
-  font-size: 40px;
-  line-height: 44px;
-  margin: 75px 0px 16px;
-  color: #ffffff;
-}
 
 .mainLogo {
   margin-top: 75px;
   height: auto;
-  width: 250px;
+  width: 150px;
 }
 
 .loginSubTitle {
