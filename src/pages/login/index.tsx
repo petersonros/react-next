@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Img_login from "../../../public/login.svg";
 import Img_logo from "../../../public/mainLogo.svg";
-import styles from "./login.module.css";
+import styles from "./Login.module.css";
 
 const Login = () => {
   return (
