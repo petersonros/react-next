@@ -2,6 +2,7 @@ import Image from "next/image";
 import Img_login from "../../../public/login.svg";
 import Img_logo from "../../../public/mainLogo.svg";
 import styles from "./Login.module.css";
+import { MyButton } from "../../../components/MyButton";
 
 const Login = () => {
   return (
@@ -41,9 +42,9 @@ const Login = () => {
           required
         />
         <span className={styles.alert}>Senha não encontrada.</span>
-        <button className={styles.button} type="submit">
-          Entrar
-        </button>
+        <MyButton label={"Login"} onClick={function (): void {
+          throw new Error("Function not implemented.");
+        } }/>
       </form>
     </div>
   );

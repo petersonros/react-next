@@ -1,7 +1,8 @@
 import Image from "next/image";
 import styles from "./Signup.module.css";
-import Img_login from "../../../public/signup.svg";
+import ImgArea from "../../../components/ImgArea";
 import Img_logo from "../../../public/mainLogo.svg";
+import { MyButton } from "../../../components/MyButton";
 
 const Signup = () => {
   return (
@@ -11,13 +12,11 @@ const Signup = () => {
           <Image className={styles.imgLogo} src={Img_logo} alt="Login" />
           <h1 className={styles.loginTitle}>Finanças</h1>
         </div>
-        <Image
-            alt="Signup"
-            className={styles.imgLogin}
-            src={Img_login}
-            priority
-          />
+        <ImgArea/>
       </div>
+      <MyButton label={"Sing Up"} onClick={function (): void {
+        throw new Error("Function not implemented.");
+      } }/>
     </div>
   );
 };
