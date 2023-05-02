@@ -18,14 +18,33 @@ const Login = () => {
           priority
         />
       </div>
-      <div className={styles.login}>
-        <h1 className={styles.loginSubTitle}>Bem vindo!</h1>
-        <p className={styles.loginDescription}>Gerencie ganhos e despesas.</p>
-        <div className={styles.button_area}>
-          <button className={styles.button}>Entrar</button>
-          <button className={styles.button}>Nova Conta</button>
-        </div>
-      </div>
+      <form className={styles.formArea}>
+        <label className={styles.label} htmlFor="email">
+          Seu e-mail:
+        </label>
+        <input
+          className={styles.input}
+          type="email"
+          id="email"
+          name="email"
+          required
+        />
+        <span className={styles.alert}>E-mail não encontrado.</span>
+        <label className={styles.label} htmlFor="password">
+          Sua senha:
+        </label>
+        <input
+          className={styles.input}
+          type="password"
+          id="password"
+          name="password"
+          required
+        />
+        <span className={styles.alert}>Senha não encontrada.</span>
+        <button className={styles.button} type="submit">
+          Entrar
+        </button>
+      </form>
     </div>
   );
 };
