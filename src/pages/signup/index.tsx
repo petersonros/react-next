@@ -1,5 +1,4 @@
 import styles from "./Signup.module.css";
-import ImgArea from "../../../components/ImgArea";
 import { MyButton } from "../../../components/MyButton";
 import LogoTitle from "../../../components/LogoTitle";
 
@@ -8,7 +7,6 @@ const Signup = () => {
     <div className={styles.container}>
       <div className={styles.logoContainer}>
         <LogoTitle />
-        <ImgArea />
       </div>
       <div className={styles.inputArea}>
         <MyButton
