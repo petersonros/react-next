@@ -1,18 +1,7 @@
-import Image from "next/image";
-import Img_login from "../../public/signup.svg";
 import styles from "./ImgArea.module.css";
 
 const ImgArea = () => {
-  return (
-    <div className="img-area">
-      <Image
-        alt="Signup"
-        className={styles.imgLogin}
-        src={Img_login}
-        priority
-      />
-    </div>
-  );
+  return <div className={styles.container}></div>;
 };
 
 export default ImgArea;
