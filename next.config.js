@@ -15,7 +15,12 @@ const NextConfig = {
           {
             key: 'Access-Control-Allow-Origin',
             value: '*'
-          }
+          },
+          // allow acess by Methods
+          // {
+          //   key: 'Access-Control-Allow-Origin',
+          //   value: 'GET'
+          // }
         ]
       }
     ]
