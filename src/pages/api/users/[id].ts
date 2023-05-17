@@ -6,7 +6,7 @@ import prisma from "../../../../libs/prisma";
 const handlerGet: NextApiHandler = async (req, res) => {
   const { id } = req.query;
 
-  const user = await prisma.user.findUnique({
+  const user = await prisma.user.findFirst({
     where: {
       id: parseInt(id as string),
     },
@@ -63,13 +63,18 @@ const handlerPut: NextApiHandler = async (req, res) => {
 const handlerDelete: NextApiHandler = async (req, res) => {
   const { id } = req.query;
 
-  const deleteUser = await prisma.user.delete({
-    where: {
-      id: parseInt(id as string),
-    },
-  });
-
-  res.json({ status: true });
+  const deleteUser = await prisma.user
+    .delete({
+      where: {
+        id: parseInt(id as string),
+      },
+    })
+    .catch(() => {
+      res.json({ error: "Usuário não encontrado." });
+    });
+  if (deleteUser) {
+    res.json({ status: true });
+  }
 };
 
 const handler: NextApiHandler = async (req, res) => {
