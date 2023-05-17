@@ -4,8 +4,12 @@ import prisma from "../../../../libs/prisma";
 
 // Getting all users
 const handlerGet: NextApiHandler = async (req, res) => {
-  const { search, age } = req.query;
-  res.status(200).json(Users);
+  const users = await prisma.user.findMany({
+    where: {
+      active: true,
+    },
+  });
+  res.json({ status: true, users });
 };
 
 // Inserting new user
