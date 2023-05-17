@@ -2,10 +2,13 @@ import { NextApiHandler } from "next";
 import { Users } from "../../../../utils/users";
 import prisma from "../../../../libs/prisma";
 
+// Getting all users
 const handlerGet: NextApiHandler = async (req, res) => {
   const { search, age } = req.query;
   res.status(200).json(Users);
 };
+
+// Inserting new user
 const handlerPost: NextApiHandler = async (req, res) => {
   const { name, email } = req.body;
 
