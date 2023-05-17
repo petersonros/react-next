@@ -4,6 +4,8 @@ import prisma from "../../../../libs/prisma";
 
 // Getting all users
 const handlerGet: NextApiHandler = async (req, res) => {
+  const { page } = req.query;
+
   const users = await prisma.user.findMany({
     where: {
       active: true,
@@ -12,6 +14,10 @@ const handlerGet: NextApiHandler = async (req, res) => {
       id: true,
       name: true,
       email: true,
+      createdAt: true,
+    },
+    orderBy: {
+      name: "asc",
     },
   });
   res.json({ status: true, users });
