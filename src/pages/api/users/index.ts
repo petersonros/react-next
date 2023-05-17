@@ -6,7 +6,19 @@ import prisma from "../../../../libs/prisma";
 const handlerGet: NextApiHandler = async (req, res) => {
   const { page } = req.query;
 
+  // items per page
+  let take = 2;
+
+  // offset of items
+  let skip = 0;
+  if (page) {
+    skip = (parseInt(page as string) - 1) * take;
+  }
+
   const users = await prisma.user.findMany({
+    skip,
+    take,
+
     where: {
       active: true,
     },
@@ -17,7 +29,7 @@ const handlerGet: NextApiHandler = async (req, res) => {
       createdAt: true,
     },
     orderBy: {
-      name: "asc",
+      id: "asc",
     },
   });
   res.json({ status: true, users });
