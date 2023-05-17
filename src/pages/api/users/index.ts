@@ -8,6 +8,11 @@ const handlerGet: NextApiHandler = async (req, res) => {
     where: {
       active: true,
     },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+    },
   });
   res.json({ status: true, users });
 };
