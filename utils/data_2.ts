@@ -4,4 +4,5 @@ export const navigationLinks = [
   { label: "Blog", path: ["/blog", "/blog/[id]"] },
   { label: "Exemplo", path: ["/exemplo"] },
   { label: "Login", path: ["/login"] },
+  { label: "Usuários", path: ["/usuarios"] },
 ];

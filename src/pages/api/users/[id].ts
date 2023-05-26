@@ -1,16 +1,12 @@
 import { NextApiHandler } from "next";
-import { Users } from "../../../../utils/users";
 import prisma from "../../../../libs/prisma";
+import api from "../../../../libs/api";
 
 // Reading user info
 const handlerGet: NextApiHandler = async (req, res) => {
   const { id } = req.query;
 
-  const user = await prisma.user.findFirst({
-    where: {
-      id: parseInt(id as string),
-    },
-  });
+  const user = await api.getUser(parseInt(id as string));
 
   if (user) {
     res.json({ status: true, user });
@@ -24,33 +20,7 @@ const handlerPut: NextApiHandler = async (req, res) => {
   const { name, active } = req.body;
   const { id } = req.query;
 
-  let data: {
-    name?: string;
-    active?: boolean;
-  } = {};
-
-  if (name) {
-    data.name = name;
-  }
-  if (active) {
-    switch (active) {
-      case "true":
-      case "1":
-        data.active = true;
-        break;
-      case "false":
-      case "0":
-        data.active = false;
-        break;
-    }
-  }
-
-  const updateUser = await prisma.user.update({
-    where: {
-      id: parseInt(id as string),
-    },
-    data,
-  });
+  const updateUser = await api.updateUser(parseInt(id as string), name, active);
 
   if (updateUser) {
     res.json({ status: true, user: updateUser });
@@ -63,15 +33,9 @@ const handlerPut: NextApiHandler = async (req, res) => {
 const handlerDelete: NextApiHandler = async (req, res) => {
   const { id } = req.query;
 
-  const deleteUser = await prisma.user
-    .delete({
-      where: {
-        id: parseInt(id as string),
-      },
-    })
-    .catch(() => {
-      res.json({ error: "Usuário não encontrado." });
-    });
+  const deleteUser = await api.deleteUser(parseInt(id as string)).catch(() => {
+    res.json({ error: "Usuário não encontrado." });
+  });
   if (deleteUser) {
     res.json({ status: true });
   }

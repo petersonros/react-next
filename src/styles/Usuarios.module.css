@@ -1,0 +1,11 @@
+.tableHead, .tableBody {
+  display: flex;
+  justify-content: flex-start;
+  width: 350px;
+}
+
+.lineTable {
+  font-size: 20px;
+  line-height: 28px;
+  width: 180px;
+}
