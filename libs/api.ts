@@ -42,6 +42,17 @@ export default {
       data: { name, email },
     });
   },
+
+  getUserFromEmail: async (email: string) => {
+    const user = await prisma.user.findFirst({
+      where: {
+        email,
+        active: true,
+      },
+    });
+    return user;
+  },
+
   getUser: async (id: number) => {
     const user = await prisma.user.findFirst({
       where: {
@@ -51,6 +62,7 @@ export default {
     });
     return user;
   },
+
   updateUser: async (id: number, name?: string, active?: string) => {
     let data: {
       name?: string;

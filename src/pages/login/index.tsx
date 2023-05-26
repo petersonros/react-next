@@ -1,52 +1,71 @@
-import Image from "next/image";
-import Img_login from "../../../public/login.svg";
-import Img_logo from "../../../public/mainLogo.svg";
-import styles from "./Login.module.css";
-import { MyButton } from "../../../components/MyButton";
+import Head from "next/head";
+import { Layout } from "../../../components/Layout";
+import { useState } from "react";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/router";
 
 const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  // const [hasError, setHasError] = useState(false);
+  const [errorText, setErrorText] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const router = useRouter();
+
+  const handleSubmit = async () => {
+    if (!email || !password) {
+      setErrorText("Preenca os campos,");
+      return;
+    }
+    // setHasError(false);
+    setErrorText("");
+    setLoading(true);
+    const request = await signIn("credentials", {
+      redirect: false,
+      email,
+      password,
+    });
+    setLoading(false);
+
+    if (request && request.ok) {
+      if (router.query.callbackUrl)
+        router.push(router.query.callbackUrl as string);
+    } else {
+      // setHasError(true);
+      setErrorText("Acesso negado");
+    }
+  };
+
   return (
-    <div className={styles.container}>
-      <div className={styles.loginContainer}>
-        <div className={styles.logoContainer}>
-          <Image className={styles.imgLogo} src={Img_logo} alt="Logo" />
-          <h1 className={styles.loginTitle}>Finanças</h1>
-        </div>
-        <Image
-          alt="Login"
-          className={styles.imgLogin}
-          src={Img_login}
-          priority
-        />
-      </div>
-      <form className={styles.formArea}>
-        <label className={styles.label} htmlFor="email">
-          Seu e-mail:
-        </label>
+    <Layout>
+      <div>
+        <Head>
+          <title>Login</title>
+        </Head>
+        <h1>Login</h1>
         <input
-          className={styles.input}
           type="email"
-          id="email"
-          name="email"
-          required
+          placeholder="Digite seu e-mail"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          disabled={loading}
         />
-        <span className={styles.alert}>E-mail não encontrado.</span>
-        <label className={styles.label} htmlFor="password">
-          Sua senha:
-        </label>
         <input
-          className={styles.input}
           type="password"
-          id="password"
-          name="password"
-          required
+          placeholder="Digite sua senha"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          disabled={loading}
         />
-        <span className={styles.alert}>Senha não encontrada.</span>
-        <MyButton label={"Login"} onClick={function (): void {
-          throw new Error("Function not implemented.");
-        } }/>
-      </form>
-    </div>
+        <button onClick={handleSubmit} disabled={loading}>
+          Entrar
+        </button>
+        {/* {hasError && "Acesso negado!"} */}
+        {errorText}
+        {loading && "Carregando..."}
+      </div>
+    </Layout>
   );
 };
 

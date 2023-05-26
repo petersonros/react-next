@@ -3,6 +3,7 @@ import Head from "next/head";
 import { useState } from "react";
 import { MyButton } from "../../../components/MyButton";
 import styles from "./Sobre.module.css";
+import { Layout } from "../../../components/Layout";
 
 type Props = {
   nome: string;
@@ -24,29 +25,31 @@ const Sobre = ({ nome }: Props) => {
   };
 
   return (
-    <div className={styles.sobreDiv}>
-      <Head>
-        <title>About</title>
-      </Head>
-      <h1 className={styles.sobreTitle}>Página Sobre ({contador})</h1>
+    <Layout>
+      <div className={styles.sobreDiv}>
+        <Head>
+          <title>About</title>
+        </Head>
+        <h1 className={styles.sobreTitle}>Página Sobre ({contador})</h1>
 
-      <p>Meu nome é {nome}</p>
+        <p>Meu nome é {nome}</p>
 
-      <MyButton label="Subtrair" onClick={handleSubtrairBtn} />
+        <MyButton label="Subtrair" onClick={handleSubtrairBtn} />
 
-      <ul style={{ color: "#F00", backgroundColor: "#0F0" }}>
-        <li>
-          <Link href="/sobre/peterson">Peterson</Link>
-        </li>
-        <li>
-          <a href="/sobre/luke">Luke</a>
-        </li>
-      </ul>
+        <ul style={{ color: "#F00", backgroundColor: "#0F0" }}>
+          <li>
+            <Link href="/sobre/peterson">Peterson</Link>
+          </li>
+          <li>
+            <a href="/sobre/luke">Luke</a>
+          </li>
+        </ul>
 
-      <button className="btn btn-primary" onClick={handleSomarBtn}>
-        Aumentar
-      </button>
-    </div>
+        <button className="btn btn-primary" onClick={handleSomarBtn}>
+          Aumentar
+        </button>
+      </div>
+    </Layout>
   );
 };
 
