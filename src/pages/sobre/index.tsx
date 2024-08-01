@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Head from "next/head";
 import { useState } from "react";
-import { MyButton } from "../../../components/MyButton";
+import { MyButton } from "../../components/MyButton";
 import styles from "./Sobre.module.css";
-import { Layout } from "../../../components/Layout";
+import { Layout } from "../../components/Layout";
 
 type Props = {
   nome: string;

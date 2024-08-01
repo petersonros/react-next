@@ -1,6 +1,6 @@
 import { NextApiHandler } from "next";
-import prisma from "../../../../libs/prisma";
-import api from "../../../../libs/api";
+import prisma from "../../../libs/prisma";
+import api from "../../../libs/api";
 
 // Reading user info
 const handlerGet: NextApiHandler = async (req, res) => {

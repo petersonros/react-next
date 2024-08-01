@@ -1,7 +1,7 @@
 import Head from "next/head";
-import { Layout } from "../../../components/Layout";
+import { Layout } from "../../components/Layout";
 import styles from "../../styles/Usuarios.module.css";
-import api from "../../../libs/api";
+import api from "../../libs/api";
 import { User } from "../../types/User";
 import { useState } from "react";
 import Link from "next/link";

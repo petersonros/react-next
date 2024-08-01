@@ -1,5 +1,5 @@
 import { NextApiHandler } from "next";
-import api from "../../../../libs/api";
+import api from "../../../libs/api";
 
 // Getting all users
 const handlerGet: NextApiHandler = async (req, res) => {

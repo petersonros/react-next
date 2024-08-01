@@ -1,0 +1,21 @@
+.nav_container {
+  display: flex;
+  list-style: none;
+  padding: 0;
+}
+
+.nav_link {
+  padding: 0 15px;
+}
+
+.nav_link a {
+  color: #000;
+}
+
+.nav_link a:hover {
+  text-decoration: none;
+}
+
+.linkActive a {
+  color: #f00;
+}

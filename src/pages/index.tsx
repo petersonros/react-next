@@ -1,4 +1,4 @@
-import { Layout } from "../../components/Layout";
+import { Layout } from "../components/Layout";
 import { signIn, signOut, useSession } from "next-auth/react";
 
 export default function Home() {

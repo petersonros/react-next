@@ -1,6 +1,6 @@
 import styles from "./Signup.module.css";
-import { MyButton } from "../../../components/MyButton";
-import LogoTitle from "../../../components/LogoTitle";
+import { MyButton } from "../../components/MyButton";
+import LogoTitle from "../../components/LogoTitle";
 
 const Signup = () => {
   return (
