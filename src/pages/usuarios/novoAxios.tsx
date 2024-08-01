@@ -1,6 +1,6 @@
 import Head from "next/head";
 import styles from "../../styles/UsuariosNovo.module.css";
-import { Layout } from "../../../components/Layout";
+import { Layout } from "../../components/Layout";
 import { useState } from "react";
 import { useRouter } from "next/router";
 import axios from "axios";

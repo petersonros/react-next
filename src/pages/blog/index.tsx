@@ -1,5 +1,5 @@
 import { Post } from "@/types/Post";
-import { Layout } from "../../../components/Layout";
+import { Layout } from "../../components/Layout";
 
 type Props = {
   name: string;
