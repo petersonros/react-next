@@ -1,4 +1,4 @@
-## Intall teste
+## Intall
 ```bash
 npm install
 ```
