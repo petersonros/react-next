@@ -13,7 +13,7 @@ export default function Home() {
       <>
         <h1>Home Page</h1>
         <p>um texto qualquer</p>
-        {!session && <button onClick={() => signIn()}>Fazer Login</button>}
+        {!session && <button onClick={() => signIn()}>Fazer Login testando Git - GitHub</button>}
         {session && (
           <>
             Olá {session.user?.name}.
