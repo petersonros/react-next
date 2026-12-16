@@ -1,20 +1,20 @@
-import { Todo } from "@/types/Todo";
+import type { Todo } from "@/types/Todo";
 import { useEffect, useState } from "react";
 
 const Todo = () => {
   const [todoList, setTodoList] = useState<Todo[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
+    const loadTodos = async () => {
+      const res = await fetch("https://jsonplaceholder.typicode.com/todos");
+      const list: Todo[] = await res.json();
+      setTodoList(list);
+      setLoading(false);
+    };
+
     loadTodos();
   }, []);
-
-  const loadTodos = async () => {
-    setLoading(true);
-    const res = await fetch("https://jsonplaceholder.typicode.com/todos");
-    const list: Todo[] = await res.json();
-    setTodoList(list);
-    setLoading(false);
-  };
 
   return (
     <div>

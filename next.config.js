@@ -3,27 +3,14 @@
 const NextConfig = {
   reactStrictMode: true,
 
-  images: {
-    domains: ['petersonros.com']
+  // Impede o `next dev` de gerar o AGENTS.md
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
   },
 
-  headers: async () => {
-    return [
-      {
-        source: '/api/:path*',
-        headers: [
-          {
-            key: 'Access-Control-Allow-Origin',
-            value: '*'
-          },
-          // allow acess by Methods
-          // {
-          //   key: 'Access-Control-Allow-Origin',
-          //   value: 'GET'
-          // }
-        ]
-      }
-    ]
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'petersonros.com' }]
   }
 }
 

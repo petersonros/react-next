@@ -6,6 +6,9 @@ import { User } from "../../types/User";
 import { useState } from "react";
 import Link from "next/link";
 import axios from "axios";
+import { GetServerSideProps } from "next";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "../api/auth/[...nextauth]";
 
 type Props = {
   users: User[];
@@ -72,8 +75,11 @@ const Usuarios = ({ users }: Props) => {
   );
 };
 
-export const getServerSideProps = async () => {
+export const getServerSideProps: GetServerSideProps = async (context) => {
   // DRY = Don't Repeat Yourself
+  const session = await getServerSession(context.req, context.res, authOptions);
+
+  if (!session) return { redirect: { destination: "/", permanent: false } };
   const users = await api.getAllUsers(0);
 
   return {

@@ -1,5 +1,7 @@
 import { User } from "./User";
 
-export type AuthUser = User & {
-  role: string
-}
+// O NextAuth trabalha com id em string
+export type AuthUser = Omit<User, "id"> & {
+  id: string;
+  role: string;
+};

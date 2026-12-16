@@ -10,13 +10,15 @@ const UsuariosNovo = () => {
 
   const [nameInput, setNameInput] = useState("");
   const [emailInput, setEmailInput] = useState("");
+  const [passwordInput, setPasswordInput] = useState("");
   const [error, setError] = useState("");
 
   const handleSaveForm = async () => {
-    if (nameInput && emailInput) {
+    if (nameInput && emailInput && passwordInput) {
       const json = await axios.post(`/api/users`, {
         name: nameInput,
         email: emailInput,
+        password: passwordInput,
       });
 
       if (json.data.status) {
@@ -46,6 +48,13 @@ const UsuariosNovo = () => {
           value={emailInput}
           onChange={(e) => setEmailInput(e.target.value)}
           placeholder="Digite seu e-mail"
+        />
+        <input
+          className={styles.input}
+          type="password"
+          value={passwordInput}
+          onChange={(e) => setPasswordInput(e.target.value)}
+          placeholder="Crie uma senha (mínimo 8 caracteres)"
         />
         {error && <p className={styles.error}>{error}</p>}
         <button onClick={handleSaveForm}>Cadastrar</button>

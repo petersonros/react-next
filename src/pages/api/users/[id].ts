@@ -1,12 +1,10 @@
 import { NextApiHandler } from "next";
-import prisma from "../../../libs/prisma";
 import api from "../../../libs/api";
+import { requireUser } from "../../../libs/auth";
 
 // Reading user info
-const handlerGet: NextApiHandler = async (req, res) => {
-  const { id } = req.query;
-
-  const user = await api.getUser(parseInt(id as string));
+const handlerGet = async (id: number, res: Parameters<NextApiHandler>[1]) => {
+  const user = await api.getUser(id);
 
   if (user) {
     res.json({ status: true, user });
@@ -16,42 +14,67 @@ const handlerGet: NextApiHandler = async (req, res) => {
   res.json({ error: "Usuário não encontrado." });
 };
 
-const handlerPut: NextApiHandler = async (req, res) => {
-  const { name, active } = req.body;
-  const { id } = req.query;
+const handlerPut = async (
+  id: number,
+  body: { name?: string; active?: string },
+  res: Parameters<NextApiHandler>[1]
+) => {
+  const { name, active } = body;
 
-  const updateUser = await api.updateUser(parseInt(id as string), name, active);
+  const user = await api.updateUser(id, name, active).catch(() => null);
 
-  if (updateUser) {
-    res.json({ status: true, user: updateUser });
+  if (user) {
+    res.json({ status: true, user });
     return;
   }
 
   res.json({ error: "não é possível alterar" });
 };
 
-const handlerDelete: NextApiHandler = async (req, res) => {
-  const { id } = req.query;
+const handlerDelete = async (
+  id: number,
+  res: Parameters<NextApiHandler>[1]
+) => {
+  const user = await api.deleteUser(id).catch(() => null);
 
-  const deleteUser = await api.deleteUser(parseInt(id as string)).catch(() => {
-    res.json({ error: "Usuário não encontrado." });
-  });
-  if (deleteUser) {
+  if (user) {
     res.json({ status: true });
+    return;
   }
+
+  res.json({ error: "Usuário não encontrado." });
 };
 
 const handler: NextApiHandler = async (req, res) => {
+  const loggedUser = await requireUser(req, res);
+  if (!loggedUser) return;
+
+  const id = Number(req.query.id);
+  if (!Number.isInteger(id)) {
+    res.status(400).json({ error: "Id inválido." });
+    return;
+  }
+
+  if (req.method === "GET") {
+    await handlerGet(id, res);
+    return;
+  }
+
+  // Alterar e remover: somente o próprio usuário ou um ADMIN
+  if (loggedUser.id !== id && loggedUser.role !== "ADMIN") {
+    res.status(403).json({ error: "Sem permissão." });
+    return;
+  }
+
   switch (req.method) {
-    case "GET":
-      handlerGet(req, res);
-      break;
     case "PUT":
-      handlerPut(req, res);
+      await handlerPut(id, req.body ?? {}, res);
       break;
     case "DELETE":
-      handlerDelete(req, res);
+      await handlerDelete(id, res);
       break;
+    default:
+      res.status(405).end();
   }
 };
 

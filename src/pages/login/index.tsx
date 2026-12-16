@@ -29,8 +29,13 @@ const Login = () => {
     setLoading(false);
 
     if (request && request.ok) {
-      if (router.query.callbackUrl)
-        router.push(router.query.callbackUrl as string);
+      // Só redireciona para endereços da própria aplicação
+      const callbackUrl = router.query.callbackUrl;
+      const base = window.location.origin;
+      if (typeof callbackUrl === "string" && URL.canParse(callbackUrl, base)) {
+        const url = new URL(callbackUrl, base);
+        if (url.origin === base) router.push(url.href);
+      }
     } else {
       // setHasError(true);
       setErrorText("Acesso negado");

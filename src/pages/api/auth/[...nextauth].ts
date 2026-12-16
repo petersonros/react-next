@@ -14,11 +14,14 @@ export const authOptions: NextAuthOptions = {
       },
       authorize: async (credentials, req) => {
         if (credentials && credentials.email && credentials.password) {
-          const user = await api.getUserFromEmail(credentials.email);
+          const user = await api.authenticate(
+            credentials.email,
+            credentials.password
+          );
 
           if (user) {
             return {
-              id: user.id,
+              id: user.id.toString(),
               name: user.name,
               email: user.email,
               role: user.role,

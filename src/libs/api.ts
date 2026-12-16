@@ -1,4 +1,15 @@
 import prisma from "./prisma";
+import { hashPassword, verifyPassword } from "./password";
+
+// Campos que podem sair da API (nunca inclua "password")
+const publicFields = {
+  id: true,
+  name: true,
+  email: true,
+  createdAt: true,
+  active: true,
+  role: true,
+};
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -37,20 +48,23 @@ export default {
     });
     return users;
   },
-  addUser: async (name: string, email: string) => {
+  addUser: async (name: string, email: string, password: string) => {
     return await prisma.user.create({
-      data: { name, email },
+      data: { name, email, password: await hashPassword(password) },
+      select: publicFields,
     });
   },
 
-  getUserFromEmail: async (email: string) => {
+  // Retorna o usuário somente se o e-mail e a senha conferirem
+  authenticate: async (email: string, password: string) => {
     const user = await prisma.user.findFirst({
       where: {
         email,
         active: true,
       },
     });
-    return user;
+    const valid = await verifyPassword(password, user?.password);
+    return user && valid ? user : null;
   },
 
   getUser: async (id: number) => {
@@ -59,6 +73,7 @@ export default {
         id,
         active: true,
       },
+      select: publicFields,
     });
     return user;
   },
@@ -90,6 +105,7 @@ export default {
         id,
       },
       data,
+      select: publicFields,
     });
     return updateUser;
   },
@@ -98,6 +114,7 @@ export default {
       where: {
         id,
       },
+      select: publicFields,
     });
   },
 };

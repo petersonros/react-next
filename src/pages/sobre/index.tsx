@@ -41,7 +41,7 @@ const Sobre = ({ nome }: Props) => {
             <Link href="/sobre/peterson">Peterson</Link>
           </li>
           <li>
-            <a href="/sobre/luke">Luke</a>
+            <Link href="/sobre/luke">Luke</Link>
           </li>
         </ul>
 

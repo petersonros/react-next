@@ -16,7 +16,7 @@ const SobreItem = () => {
     return () => {
       router.events.off("routeChangeComplete", handleRouteChange);
     };
-  }, []);
+  }, [router.events]);
 
   return (
     <div>

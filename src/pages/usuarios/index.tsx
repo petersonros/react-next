@@ -83,7 +83,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   // DRY = Don't Repeat Yourself
   const session = await getServerSession(context.req, context.res, authOptions);
 
-  if (!session) return { redirect: { destination: "/", permanent: true } };
+  if (!session) return { redirect: { destination: "/", permanent: false } };
   const users = await api.getAllUsers(0);
 
   return {

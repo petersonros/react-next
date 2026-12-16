@@ -1,5 +1,5 @@
 import Image from "next/image";
-import logo from "../../public/mainLogo.svg";
+import logo from "../../../public/mainLogo.svg";
 import styles from "./LogoTitle.module.css";
 
 const LogoTitle = () => {
