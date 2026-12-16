@@ -1,6 +1,14 @@
-export type Post = {
-  userId: number;
-  id: number;
+export type PostInput = {
   title: string;
-  body: string;
+  excerpt: string;
+  content: string;
+  published: boolean;
+};
+
+export type PostSummary = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  author: string;
+  publishedAt: string | null;
 };

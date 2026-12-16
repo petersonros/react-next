@@ -1,9 +1,0 @@
-.sobreDiv {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.sobreTitle {
-  color: green;
-}

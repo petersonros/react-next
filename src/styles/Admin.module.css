@@ -1,0 +1,38 @@
+.heading,
+.headingActions,
+.rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.heading h1 {
+  margin: 0;
+}
+
+.rows {
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows li > div {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.draft {
+  color: var(--muted);
+}

@@ -1,142 +1,98 @@
-# react-next
+# Blog em Next.js
 
-Projeto de estudos de [Next.js](https://nextjs.org/) com TypeScript, usando o **Pages Router**. Reúne exemplos de roteamento, estratégias de renderização (SSG, ISR, SSR e CSR), rotas de API, banco de dados com Prisma e autenticação com NextAuth.
+Blog completo com área pública, painel de escrita e controle de permissões, feito com Next.js, TypeScript, Prisma e MySQL.
+
+![Página inicial com a lista de posts](docs/home.png)
+
+## Funcionalidades
+
+- Lista de posts com paginação e página de leitura
+- Painel para criar, editar, publicar e excluir posts em Markdown, com pré-visualização
+- Rascunhos, visíveis apenas no painel
+- Dois perfis: **autor**, que gerencia os próprios posts, e **administrador**, que gerencia todos os posts e os usuários
+- Layout responsivo, com tema claro e escuro conforme o sistema
+
+| Leitura | Painel | Editor |
+| ------- | ------ | ------ |
+| ![Página de um post](docs/post.png) | ![Painel com a lista de posts](docs/painel.png) | ![Editor de posts](docs/editor.png) |
 
 ## Tecnologias
 
-- [Next.js 16](https://nextjs.org/) e [React 18](https://react.dev/)
-- [TypeScript 5](https://www.typescriptlang.org/)
+- [Next.js 16](https://nextjs.org/) (Pages Router), [React 18](https://react.dev/) e [TypeScript](https://www.typescriptlang.org/)
 - [Prisma 4](https://www.prisma.io/) com MySQL
-- [NextAuth.js 4](https://next-auth.js.org/) (provider de credenciais, sessão em JWT)
-- [Axios](https://axios-http.com/) e `fetch` para requisições
-- CSS Modules
+- [NextAuth.js 4](https://next-auth.js.org/), com login por e-mail e senha
+- [react-markdown](https://github.com/remarkjs/react-markdown) e CSS Modules
 
-## Pré-requisitos
+## Decisões técnicas
 
-- Node.js 20.19+, 22.13+ ou 24+
-- npm
-- Um banco de dados MySQL
+- **Posts estáticos, sempre atuais:** cada post é gerado no primeiro acesso (ISR) e revalidado pela API ao ser salvo. O build não depende do banco.
+- **Permissões no servidor:** cada requisição ao painel ou à API lê o usuário do banco, então desativar alguém ou mudar seu perfil vale na hora.
+- **Senhas com scrypt:** salt aleatório por usuário, comparação em tempo constante e nenhuma dependência extra.
+- **Links estáveis:** o endereço do post é criado a partir do título e não muda quando o título é editado.
+- **Markdown sem HTML:** o HTML escrito em um post não é renderizado, o que evita XSS.
 
 ## Como executar
 
-1. Clone o repositório e instale as dependências:
+Requisitos: Node.js 20.19+, 22.13+ ou 24+, e um banco MySQL.
+
+1. Na pasta do projeto, instale as dependências e crie o `.env`:
 
    ```bash
-   git clone https://github.com/petersonros/react-next.git
-   cd react-next
    npm install
+   cp .env.example .env
    ```
 
-2. Copie o modelo com `cp .env.example .env` e preencha o `.env`, que não é versionado:
+2. Preencha o `.env`:
 
-   ```env
-   DATABASE_URL="mysql://usuario:senha@localhost:3306/nome_do_banco"
-   NEXTAUTH_SECRET="um-valor-aleatorio"
-   NEXTAUTH_URL="http://localhost:3000"
-   ```
+   | Variável                                      | Descrição                                           |
+   | --------------------------------------------- | --------------------------------------------------- |
+   | `DATABASE_URL`                                | Conexão com o MySQL                                 |
+   | `NEXTAUTH_SECRET`                             | Chave da sessão; gere com `openssl rand -base64 32` |
+   | `NEXTAUTH_URL`                                | URL da aplicação; opcional em desenvolvimento       |
+   | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Administrador criado no próximo passo               |
 
-   | Variável          | Descrição                                                                        |
-   | ----------------- | -------------------------------------------------------------------------------- |
-   | `DATABASE_URL`    | String de conexão do MySQL                                                       |
-   | `NEXTAUTH_SECRET` | Chave que protege o token de sessão (gere uma com `openssl rand -base64 32`)      |
-   | `NEXTAUTH_URL`    | URL da aplicação; opcional em desenvolvimento                                    |
-
-3. Crie as tabelas no banco:
+3. Crie as tabelas, o administrador e os posts de exemplo:
 
    ```bash
    npx prisma db push
+   npx prisma db seed
    ```
 
-4. Inicie o servidor de desenvolvimento:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Acesse [http://localhost:3000](http://localhost:3000). Para entrar, cadastre um usuário em `/usuarios/novo` e use o e-mail e a senha dele em `/login`.
-
-Usuários criados antes de existir o campo de senha não conseguem entrar: remova-os pelo `npx prisma studio` e cadastre-os de novo. Também é por lá que se muda o `role` de alguém para `ADMIN`.
+4. Inicie com `npm run dev` e acesse [localhost:3000](http://localhost:3000). O painel fica em `/admin`.
 
 ## Scripts
 
-| Comando             | Descrição                                                             |
-| ------------------- | --------------------------------------------------------------------- |
-| `npm run dev`       | Inicia o servidor de desenvolvimento                                  |
-| `npm run build`     | Gera a versão de produção                                           |
-| `npm start`         | Serve a versão gerada pelo build                                      |
-| `npm run lint`      | Verifica o código com o ESLint                                        |
-| `npx prisma studio` | Abre uma interface para visualizar e editar o banco                   |
-
-## Páginas
-
-| Rota                    | O que demonstra                                                        |
-| ----------------------- | ---------------------------------------------------------------------- |
-| `/`                     | Página inicial, com login e logout via `useSession`                    |
-| `/sobre`                | Estado com `useState` (contador) e navegação com `Link`                |
-| `/sobre/[slug]`         | Rota dinâmica, `router.push`, `router.replace` e eventos de rota       |
-| `/sobre/[slug]/idade`   | Rota aninhada dentro de uma rota dinâmica                              |
-| `/blog`                 | ISR: `getStaticProps` com `revalidate` de 2 horas                      |
-| `/blog/[id]`            | SSG: `getStaticPaths` e `getStaticProps`                               |
-| `/todo_CSR`             | Busca de dados no cliente com `useEffect`                              |
-| `/todo_SSR`             | Busca de dados no servidor com `getServerSideProps`                    |
-| `/usuarios`             | Lista paginada do banco; redireciona para `/` sem sessão               |
-| `/usuarios/novo`        | Cadastro de usuário com `fetch`                                        |
-| `/usuarios/indexAxios`  | Versão da listagem com Axios; também exige sessão                      |
-| `/usuarios/novoAxios`   | Versão do cadastro com Axios                                           |
-| `/login`                | Formulário de login com NextAuth                                       |
-| `/js-form`              | Formulário enviado com JavaScript para `/api/form`                     |
-| `/exemplo`              | Uso do componente `Layout`                                             |
-| `/home` e `/signup`     | Telas em construção de um app de finanças                              |
-
-Os dados do blog e das tarefas vêm da API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com/).
+| Comando              | Descrição                           |
+| -------------------- | ----------------------------------- |
+| `npm run dev`        | Servidor de desenvolvimento         |
+| `npm run build`      | Gera a versão de produção           |
+| `npm start`          | Serve a versão de produção          |
+| `npm run lint`       | Verifica o código com o ESLint      |
+| `npx prisma db seed` | Cria o administrador e os exemplos  |
 
 ## API
 
-| Método     | Rota                  | Acesso                     | Descrição                                           |
-| ---------- | --------------------- | -------------------------- | --------------------------------------------------- |
-| `GET`      | `/api/users?page=1`   | Com sessão                 | Lista usuários ativos, 5 por página                 |
-| `POST`     | `/api/users`          | Público                    | Cria um usuário (`name`, `email`, `password`)       |
-| `GET`      | `/api/users/[id]`     | Com sessão                 | Retorna um usuário ativo                            |
-| `PUT`      | `/api/users/[id]`     | Próprio usuário ou `ADMIN` | Altera `name` e/ou `active` (`"true"`, `"false"`, `"1"`, `"0"`) |
-| `DELETE`   | `/api/users/[id]`     | Próprio usuário ou `ADMIN` | Remove um usuário                                   |
-| `POST`     | `/api/form`           | Público                    | Recebe `first` e `last` e retorna o nome completo   |
-| `GET/POST` | `/api/auth/*`         | Público                    | Rotas do NextAuth                                   |
-| `GET`      | `/api/ping`, `/api/hello`, `/api/teste` | Público  | Respostas fixas, para teste                         |
-
-Exemplo:
-
-```bash
-curl -X POST http://localhost:3000/api/users \
-  -H "Content-Type: application/json" \
-  -d '{"name": "Maria", "email": "maria@email.com", "password": "uma-senha-longa"}'
-```
-
-## Banco de dados
-
-O schema fica em `prisma/schema.prisma`:
-
-- **User** (`users`): `id`, `name`, `email` (único), `password` (hash), `createdAt`, `active` e `role` (`USER` ou `ADMIN`)
-- **Photo** (`photos`): `id`, `url`, `legend` e `userId`; ainda não é usado pela aplicação
+| Método   | Rota              | Acesso                 | Descrição                  |
+| -------- | ----------------- | ---------------------- | -------------------------- |
+| `POST`   | `/api/posts`      | Autor ou administrador | Cria um post               |
+| `PUT`    | `/api/posts/[id]` | Dono ou administrador  | Edita um post              |
+| `DELETE` | `/api/posts/[id]` | Dono ou administrador  | Exclui um post             |
+| `POST`   | `/api/users`      | Administrador          | Cria um usuário            |
+| `PATCH`  | `/api/users/[id]` | Administrador          | Ativa ou desativa a pessoa |
 
 ## Estrutura
 
 ```text
-prisma/            Schema do banco de dados
-public/            Imagens e ícones
+docs/             Capturas de tela
+prisma/           Schema do banco e dados de exemplo
 src/
-├── components/    Componentes reutilizáveis (Layout, Navbar, MyButton...)
-├── libs/          Prisma, acesso aos usuários, senhas e sessão
-├── pages/         Páginas da aplicação
-│   └── api/       Rotas de API
-├── styles/        Estilos globais e CSS Modules
-├── types/         Tipos TypeScript
-└── utils/         Links de navegação e dados estáticos
+├── components/   Layout, editor de posts e Markdown
+├── libs/         Acesso ao banco, autenticação, senhas e utilitários
+├── pages/        Páginas públicas, painel (admin/) e rotas de API (api/)
+├── styles/       Estilos globais e CSS Modules
+└── types/        Tipos compartilhados
 ```
 
-O alias `@/` aponta para `src/`.
+## Limitações
 
-## Segurança
-
-- As senhas são salvas com hash (scrypt e salt aleatório) e nunca são devolvidas pela API.
-- O `.env` fica fora do Git; use o `.env.example` como modelo.
-- O cadastro é aberto e não há limite de tentativas de login nem verificação de e-mail. Adicione essas proteções antes de publicar a aplicação.
+O projeto é um portfólio e não está publicado. Antes de ir para produção, faltariam limite de tentativas de login e recuperação de senha.

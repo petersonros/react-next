@@ -1,53 +1,45 @@
-import { NextApiHandler } from "next";
-import api from "../../../libs/api";
-import { requireUser } from "../../../libs/auth";
+import type { NextApiHandler } from "next";
+import { requireApiAdmin } from "@/libs/auth";
+import { createUser } from "@/libs/users";
 
-// Getting all users
-const handlerGet: NextApiHandler = async (req, res) => {
-  if (!(await requireUser(req, res))) return;
+const handler: NextApiHandler = async (req, res) => {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST").status(405).end();
+    return;
+  }
+  if (!(await requireApiAdmin(req, res))) return;
 
-  const { page } = req.query;
-  const users = await api.getAllUsers(parseInt(page as string));
-  res.json({ status: true, users });
-};
-
-// Inserting new user (cadastro aberto; o role é sempre USER)
-const handlerPost: NextApiHandler = async (req, res) => {
-  const { name, email, password } = req.body ?? {};
+  const { name, email, password, role } = req.body ?? {};
 
   if (
     typeof name !== "string" ||
     typeof email !== "string" ||
     typeof password !== "string" ||
-    !name ||
-    !email
+    !name.trim() ||
+    !email.includes("@")
   ) {
-    res.json({ error: "Preencha nome, e-mail e senha." });
+    res.status(400).json({ error: "Preencha nome, e-mail e senha." });
     return;
   }
   if (password.length < 8 || password.length > 128) {
-    res.json({ error: "A senha deve ter de 8 a 128 caracteres." });
+    res
+      .status(400)
+      .json({ error: "A senha deve ter de 8 a 128 caracteres." });
     return;
   }
 
-  const newUser = await api.addUser(name, email, password).catch(() => null);
-  if (newUser) {
-    res.status(201).json({ status: true, user: newUser });
-    return;
-  }
-  res.json({ error: "Email já cadastrado." });
-};
-
-const handler: NextApiHandler = async (req, res) => {
-  switch (req.method) {
-    case "GET":
-      await handlerGet(req, res);
-      break;
-    case "POST":
-      await handlerPost(req, res);
-      break;
-    default:
-      res.status(405).end();
+  try {
+    const user = await createUser({
+      name: name.trim(),
+      email: email.trim(),
+      password,
+      role: role === "ADMIN" ? "ADMIN" : "USER",
+    });
+    res.status(201).json({ user });
+  } catch (error) {
+    // P2002: violação de campo único no Prisma
+    if ((error as { code?: string }).code !== "P2002") throw error;
+    res.status(409).json({ error: "E-mail já cadastrado." });
   }
 };
 

@@ -1,6 +1,6 @@
 import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import api from "../../../libs/api";
+import { authenticate } from "@/libs/users";
 import { AuthUser } from "@/types/AuthUser";
 
 export const authOptions: NextAuthOptions = {
@@ -14,7 +14,7 @@ export const authOptions: NextAuthOptions = {
       },
       authorize: async (credentials, req) => {
         if (credentials && credentials.email && credentials.password) {
-          const user = await api.authenticate(
+          const user = await authenticate(
             credentials.email,
             credentials.password
           );

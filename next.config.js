@@ -7,10 +7,6 @@ const NextConfig = {
   agentRules: false,
   experimental: {
     agentUpgrade: false,
-  },
-
-  images: {
-    remotePatterns: [{ protocol: 'https', hostname: 'petersonros.com' }]
   }
 }
 
